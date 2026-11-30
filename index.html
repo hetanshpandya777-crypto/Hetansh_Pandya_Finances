@@ -444,12 +444,62 @@ footer .wrap{align-items:flex-end}
   .seal{display:none}
   .cta-row .label{display:none}
 }
+
+/* ================= signature layer ================= */
+/* intro curtain */
+.intro{position:fixed;inset:0;z-index:98;display:grid;place-items:center;background:var(--ink) var(--grain-dark);color:var(--cream);transition:transform 1s cubic-bezier(.76,0,.24,1)}
+.intro::after{content:"";position:absolute;left:0;right:0;bottom:0;height:8px;background:var(--grad);transform-origin:0 50%;transform:scaleX(var(--p,0));transition:transform .2s linear}
+.intro.lift{transform:translateY(-100%)}
+.intro[hidden]{display:none}
+.intro-in{display:grid;justify-items:center;gap:16px}
+.intro .logo{width:48px;height:48px}
+.intro .label{color:var(--cream-3)}
+.intro b{font-size:48px;line-height:56px;font-weight:100;letter-spacing:.04em;font-variant-numeric:tabular-nums}
+/* masked word reveal */
+.mw{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:0}
+.mw>span{display:inline-block;transform:translateY(105%);transition:transform 1s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--w,0) * 70ms + 120ms)}
+.in-view .mw>span,.revealed .mw>span{transform:none}
+/* letter roll on hover */
+.roll{display:inline-flex;flex-direction:column;height:16px;overflow:hidden;vertical-align:middle}
+.roll>span{display:flex;height:16px;line-height:16px}
+.roll i{font-style:normal;display:inline-block;white-space:pre;transition:transform .5s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--c,0) * 18ms)}
+a:hover>.roll i,button:hover>.roll i,a:focus-visible>.roll i,button:focus-visible>.roll i{transform:translateY(-100%)}
+.rail a .roll i{font-weight:inherit;color:inherit}
+/* magnetic */
+.mag{transition:transform .5s cubic-bezier(.16,1,.3,1),background .3s var(--ease),box-shadow .3s var(--ease)}
+.cta.mag:hover{transform:translate(var(--gx,0),var(--gy,0))}
+.mag{transform:translate(var(--gx,0),var(--gy,0))}
+/* the stage for the deck */
+#deck .deck{position:relative;isolation:isolate}
+#deck .deck::before{content:"";position:absolute;inset:-16px;z-index:-1;border-radius:16px;
+  background:radial-gradient(56% 64% at 50% 0%,rgba(194,42,31,.32),transparent 70%),
+             linear-gradient(transparent 60%,rgba(244,236,223,.04)),
+             repeating-linear-gradient(90deg,rgba(244,236,223,.035) 0 1px,transparent 1px 64px),
+             var(--ink) var(--grain-dark);
+  box-shadow:0 32px 64px -32px rgba(30,23,20,.6)}
+#deck .deck::after{content:"";position:absolute;left:-16px;right:-16px;bottom:-16px;height:96px;z-index:-1;border-radius:0 0 16px 16px;background:linear-gradient(transparent,rgba(240,96,77,.08));pointer-events:none}
+#deck .cc:not(.total){box-shadow:inset 0 0 0 1px rgba(244,236,223,.08),0 32px 32px -24px rgba(0,0,0,.7),0 48px 48px -40px rgba(194,42,31,.35)}
+/* drifting watermark */
+.wm{transform:translateX(var(--drift,0))}
+@media (prefers-reduced-motion:reduce){.intro{display:none!important}.mw>span{transform:none!important}.roll i{transition:none}}
 @media (hover:none),(pointer:coarse){.cc{--rx:0deg!important;--ry:0deg!important}}
 @media (prefers-reduced-motion:reduce){#hand,.gate .crest::before{animation:none}.strip{transition:none}}
 </style>
 </head>
 <body>
 <div class="progress" id="progress"></div>
+<div class="intro" id="intro" hidden aria-hidden="true"><div class="intro-in"><svg class="logo" viewBox="0 0 64 64" aria-hidden="true">
+          <defs>
+            <radialGradient id="lg-seal3" cx=".35" cy=".28" r=".85"><stop offset="0" stop-color="#C22A1F"></stop><stop offset=".55" stop-color="#9D0D1D"></stop><stop offset="1" stop-color="#3D0C10"></stop></radialGradient>
+            <linearGradient id="lg-ink3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBF6EE"></stop><stop offset="1" stop-color="#F2B8A2"></stop></linearGradient>
+          </defs>
+          <circle cx="32" cy="32" r="31.5" fill="url(#lg-seal3)"></circle>
+          <circle class="lg-beads" cx="32" cy="32" r="30" fill="none" stroke="#F4ECDF" stroke-opacity=".6" stroke-width=".8" stroke-dasharray=".1 1.75" stroke-linecap="round"></circle>
+          <circle cx="32" cy="32" r="28.3" fill="none" stroke="#F4ECDF" stroke-opacity=".75" stroke-width=".35"></circle>
+          <circle cx="32" cy="32" r="27.4" fill="none" stroke="#F4ECDF" stroke-opacity=".35" stroke-width=".2"></circle>
+          <path d="M32 2.6l1 1.6-1 1.6-1-1.6zM32 58.2l1 1.6-1 1.6-1-1.6z" fill="#F4ECDF" fill-opacity=".85"></path>
+          <g class="lg-mono" fill="url(#lg-ink3)"><path d="M17.27 23.1 22.63 23.45Q24.13 20.03 26.48 20.03Q26.92 20.03 27.07 20.44L27.11 20.56Q25.19 20.56 24.1 23.35Q27.26 22.85 28.55 20.66Q29.05 19.78 29.05 19.25Q29.05 17.99 28.17 17.99Q28.36 17.46 28.92 17.46Q29.99 17.46 29.99 18.92Q29.99 20.38 28.83 21.75Q27.14 23.79 23.82 24.14Q23.13 26.39 22.69 29.77Q22.25 33.16 22.19 33.57Q23.38 32.72 26.29 30.78Q29.2 28.83 30.08 28.24Q31.49 23.13 33.73 19.78Q35.97 16.43 38.45 16.43Q39.29 16.43 39.78 16.96Q40.26 17.49 40.26 18.34Q40.26 20.63 38.07 23.01Q35.88 25.39 31.96 28.15Q30.55 33.82 30.55 39.11Q30.55 43.81 31.9 46.13Q32.96 47.94 34.78 47.94Q34.59 48.57 33.9 48.57Q31.8 48.57 30.52 46.88Q28.58 44.37 28.58 38.8Q28.58 34.47 29.71 29.71Q22.63 34.41 22.03 34.82Q21.09 41.12 19.62 43.4Q18.21 45.53 16.05 45.53Q15.04 45.53 14.45 44.84Q13.85 44.15 13.85 42.99Q13.85 39.83 19.9 35.26Q21.25 26.95 22.31 24.2L17.64 23.85Q13.85 23.85 12.22 26.74Q11.44 28.18 11.44 29.62Q11.44 30.37 11.63 31.09Q12.22 33.31 13.98 33.31Q13.98 33.57 13.74 33.78Q13.51 34 13.13 34Q11.13 34 10.34 31.94Q10 31.03 10 29.87Q10 28.71 10.66 27.24Q11.94 24.29 14.98 23.41Q16.05 23.1 17.27 23.1ZM39.45 18.31Q39.45 17.12 38.45 17.12Q36.82 17.12 35.2 19.77Q33.59 22.41 32.4 26.61Q35.75 24.17 37.6 22.15Q39.45 20.13 39.45 18.31ZM14.67 43.03Q14.67 44.75 16 44.75Q17.33 44.75 18.15 42.65Q18.96 40.55 19.68 36.51Q14.67 40.39 14.67 43.03Z"></path><path d="M41.47 36.34Q38.81 35.62 38.81 33.3Q38.81 32.39 39.29 31.91Q39.78 31.42 40.12 31.42Q40.69 31.42 40.78 31.77L40.81 31.89Q40 31.89 39.68 32.8Q39.59 33.11 39.59 33.43Q39.59 34.24 40.23 34.77Q40.87 35.31 41.63 35.53Q42.69 29.2 43 27.88Q44.19 23.06 46.39 22.56Q46.67 22.49 46.95 22.49Q47.42 22.49 47.58 22.87L47.61 23.03Q46.29 23.03 45.57 24.47Q44.88 25.91 44.62 27.66Q44.35 29.42 44.23 30.42Q44.1 31.42 43.93 33.07Q43.76 34.71 43.63 35.74Q47.48 35.62 49.99 32.33Q52.09 29.57 52.09 26.35Q52.09 22.71 49.52 21.11Q48.02 20.21 45.85 20.21Q39.78 20.21 36.61 24.53Q34.42 27.47 34.42 31.11Q34.42 34.68 36.3 36.15Q37.15 36.84 38.24 36.84Q37.96 37.56 37.27 37.56Q34.64 37.56 33.54 34.87Q32.95 33.43 32.95 31.77Q32.95 30.11 33.51 28.26Q34.86 23.87 38.56 21.46Q41.66 19.42 45.85 19.42Q51.15 19.42 53.09 22.84Q54 24.4 54 26.03Q54 27.66 53.47 29.26Q52.28 32.83 49.14 34.9Q46.61 36.53 43.54 36.56Q42.6 43.2 40.43 45.86Q39.59 46.93 38.27 47.59Q36.96 48.24 35.36 48.24Q33.76 48.24 32.63 47.68Q31.51 47.12 31.04 46.24Q30.32 44.95 30.32 43.89Q30.32 42.82 30.63 41.9Q30.94 40.98 31.54 40.08Q32.13 39.19 33.1 38.63Q34.08 38.06 35.2 38.06Q35.86 38.06 36.05 38.5L36.14 38.66Q33.42 38.66 32.01 40.98Q31.16 42.32 31.16 43.67Q31.16 44.33 31.35 44.95Q32.01 47.4 34.76 47.4Q35.99 47.4 36.99 46.77Q37.99 46.15 38.66 45.19Q39.34 44.23 39.9 42.67Q40.75 40.32 41.47 36.34Z"></path></g>
+        </svg><span class="label">Reconciling the ledger</span><b id="intro-n">00</b></div></div>
 <div class="glow" aria-hidden="true"></div>
 
 <div class="gate" id="gate" hidden>
@@ -492,8 +542,8 @@ footer .wrap{align-items:flex-end}
         </svg><span class="label">Private ledger</span></a>
     <div class="tools">
       <span class="status"><span class="dot"></span><span class="label" id="now-s">Live</span></span>
-      <button class="toggle" id="priv" type="button" aria-pressed="false" title="Hide amounts"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M1 8s2.5-5 7-5 7 5 7 5-2.5 5-7 5-7-5-7-5Z"/><circle cx="8" cy="8" r="2"/></svg><span id="priv-t">Hide</span></button>
-      <button class="toggle solid" id="edit" type="button" title="Edit ledger"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M10.5 2.5l3 3L6 13H3v-3z"/></svg><span>Edit</span><span class="pip" aria-hidden="true"></span></button>
+      <button class="toggle mag" id="priv" type="button" aria-pressed="false" title="Hide amounts"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M1 8s2.5-5 7-5 7 5 7 5-2.5 5-7 5-7-5-7-5Z"/><circle cx="8" cy="8" r="2"/></svg><span id="priv-t">Hide</span></button>
+      <button class="toggle solid mag" id="edit" type="button" title="Edit ledger"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M10.5 2.5l3 3L6 13H3v-3z"/></svg><span>Edit</span><span class="pip" aria-hidden="true"></span></button>
     </div>
   </div>
   <section class="hero" id="top">
@@ -506,7 +556,7 @@ footer .wrap{align-items:flex-end}
       </div>
       <p class="lede" id="lede"></p>
       <div class="stats stg" id="stats"></div>
-      <div class="cta-row"><a class="cta" href="#position">See the plan<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><span class="label" id="today"></span></div>
+      <div class="cta-row"><a class="cta mag" href="#position">See the plan<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><span class="label" id="today"></span></div>
     </div>
     <aside class="dial hud" aria-label="Debt-free countdown">
       <div class="dial-top"><span class="label red">Debt-free in</span><span class="label" id="target-d"></span></div>
@@ -583,7 +633,7 @@ footer .wrap{align-items:flex-end}
 </div>
 
 <script>
-const BOOT = {"mode": "enc", "iter": 600000, "salt": "/k5JHXn+pxkxQ2VXIwWi3w==", "iv": "/slT4OnPd7IORM5P", "ct": "VlCZfrtmVLzuY4ikAxpwCahuo649TaPGSSM0YsbABSKYjV65PJ2W95Bznt0HniFwfyKOkD+c/IjSbDLPk01dvPkJZzOOAarIQrVsFHwgYWzef8sdDzRL+2zT1UlNL2m3K/+Bxx5XbXZvAtc6ybfhgSAyB2Y+alODnyPQZ1t/Qm5xiKtOGmtywpz5ZI2FTCAC/K5gr2//yZZc+2WCY2pjk5Cc+zg6ZEAkDwz7aoSnkey0Mob8XJz0w6Odopzt47RVy/lB1MYAzToD+SMHdaYbU+VODoaE8GcKuDq5m5uUjI/3KNt+VKte+QBLfrlXc0CeSxJX5Q2sLwMPGfU4IFP215+BMSe91jJgfFN7XFuZXIYhGQDOTyByVNNtTSGNlzUS/a0DkqPSGGFf7hSvP87ixtT9uZUwZTq6yt5aNkZ7sDDA7nzqQkjQQpPfP2DiFcw3OAWenqcz+ITDtkTlNJaVNW9e/ppY9POQ/fe/gfkxbE5CDYHy8jooO7XhzTQXmEEWzxlCL+eRDlGe4koUuQg2m4PxzaNSfOfZJJP54Hb/vVIOSK50FwTDnr03VvSkFVzgw1U//q0meCC99GNEyV5YeNtLZRbzdH/SqLf8CQipAodfbkBE8gUwg5wP3HvED9JxIm2RHiXxkHZ/KZC8F3GLaFK9xMsEok+Nku2sDKzCUn9dxKoZ6C8Id6GN8KNmiLtCNvVgvgn+1v+Y2BWewGF+ZGxsSCo+J3ijQpi6VG4TF6c05g1UZ97oTjhHCw7OB+AXsEsbPQl/npSKeq7BE3f7YZ8WFsg99zM9xVQM/ATX7QgGS0D35OGEGv0Se2zWf/nr+qsibI8ueJgK1S0lDVTplFFZk1Trlktp1LxcIlZ3UBYB8/0Fxd3XrN87f7AiHAzhDXfdAN8aC8uQxEQ7cuYpoeurn7YYS3UYBrkqOuDHvCGcY/A1Z6u9pF2COQPsUeATxtVW4jbuABXPDJgQqjFP0z47nRY39TjJu0RRaLVb4HlvsbYEdrGfBKDB/6gIyVBEA422iM2sOdhPpTIfpZDUOerk//QNYaFcLMEq7F4IB3YtGFo1APHg/ANVpJnflAiUd9HdGs40GpKUgb+e8WIPtGSHsw484czkOPwNY1jkLP7X7MJGzKYB71kp2knA3oEdylduaU0Ex2c05XezhzRN3vYIVOBe4BujGpqzIsd9Yn0xumNeH7XpdnAmOi02aPPogUTT+DByVsflkWtgbaTZ6AjeUDy5Ljey6/adq5UUN+ya+OJWDL7/90Q/xBW4f0q9jdG/OQtzmC0gCfGWX6Ixmc2IhW2RuU/ciq0NOCJ0yxLEZzy9OV/F5jRH7HtCanLdI5S8MvxxrgJ/KgSrcz12xv3GhufSZO26y5F9r7qVJBIOQh9VR9EW0uZnsf9GTu3+oqhM8P41WEpC2A4TH1efWgtLRK/THEuWaMDBuvCCKRXOm+T+0rLHq0VxMLF+wiDsQmbfagkv7v7f/VhdwnyAivw2LsgEJJfsq8p8bFX+/G+eD5EkcL5YBg2ADJ5nCQNDlnEYADsrKn6bNCE1Uta/GZEjN5eXZmon6L9+cZnKuTYuN2W7ZzQlUh7OfnpYYJSdx1+i4R9lGonT7Y4zDxL5jE0QPFnwvFQaNGm7lNX/wnkW/mDFkzJn55EHa1hHlZh4zjIyofcwqTOyr+Pre7SCB6vjgrZB3QNzOG9or83gs8coz2tOnLvclBKZpRYhoeSxVLp/n2CxiB43S4I5HNmU2Py73fhqZ8HBbr+012REc9Ahf4bsoxY="};
+const BOOT = {"mode": "enc", "iter": 600000, "salt": "/k5JHXn+pxkxQ2VXIwWi3w==", "iv": "kAlPQcV0ZD9e2BJd", "ct": "dgAu2/goF+u+4Qy5P7Z4hUmMae0YGoxy2Vw1EyW+obqI6/jtRXMtyny7X1KldLJ1oDPM2orjq1lQvTbnpUu1xglN8Lf1laGWvo0iy4FFeqQxErRLcJxK7R6GF4uOLVwUrkJ3yAYGmwbo4gqKo9wm5e1GGcWLSvmIo132IxO2B2LFDMQgpbQTjCY8HmqLa37YsZAkQyrBFE92qI0dfqzncwbQ8OiuMcACw/sl8jksKEqt3ACBU0WHHaYoyi1UPD7pxyeHDcHns/OYuTJsPM0RO8/YhepJWYCcUXkf7Sv19M8s375xk+3MAN08fyj1AU8eCOjhAWUxmsaolO+mPIPdob07QzrpGmMVVKysxqyNPVndrrop0lc4pOlnWQBiaYxgGl1FFmEx/3rC01epATkcUB/tyY7Ex+s/FBnVu4J24hEvtZnBsWfnbO1tssYqOhPl83JI/7A3UllvbVGOpq0iF+aOag5lSpOOyrUDei8apbN1dTqQ+DDk9rwlQ7pFkDhLAOzUxE0/hDEWpFCiZ+oI4IAj1Ts0RJSggffBSO2WXT7OADqHXPNpWgJ/ZEl0OJztfLLOH8i2wuor2D9a4VBFnrT1Aqs4RqWJsBG0X7A348jKdqnefIF3+tgI51PUmzY8WNKZ4Qce+wj5wrXCDmSbZDaqxjnzacdsHH6CFoP27/S8jEkbIqrcz9hoJ8qSKZlEEULaW2yPcsqLOOMufZfK9JZx+PJUNGb/zPlxwVTqHOmzDn3U4qWY2Tq6/JtfIY0adt3ieGJ4dsH9fGn3hniyj0p9mLHoYc+vWxkB9/ZTI6vkcMUIPUD1axhict0q+GsXt3EwJGPPUe9NwpSf5IYRhVzRjziRVTjs9bDKMk5B1BSXh/z68gObe7LUsxU5XlLm48mP7neFW6Ek/JDFyO/MHf4ae2IY80r6O2pIvNocngd0p1TirRkmd52pbpBxP2qgf9FDZvDiL8pz3P/yUylvXE6h870ORXOUdcXjD4kX8e50CRbe3ui2gYtzQjjvMiwdjAIfHQXOhNdK/wqU6nxqTQnRUcdo4scgPTDygCmPxi601Ihj7V6UyRQwe0Ah5VXjypNUoRAYO8HeKITgxcYzX7cMJCavpUgmBT/IjkDsJVa5080v0NwNYMmPgKde4/gyHIcNZE+1Asajh8lMFZ/cfgtRqKKS9ZWZEkAgpFtAgIoI7cM8EFn5G5daBvHU96fF47VKH1G1DpaUTWTO5wCnU9+DQePjE8kAkZ83bkojMmy7lT1R+tU3YIFyVaxRb0GSlOE8Cm6OQVwH/Obn4fCZkGIj5XOfiXsMsSAaSLSw/HL+6Hifecdg8y+QZq09UX0g/zz+1GLYi0tGeqozJnQfVBn685B3mdfrOjOi+8JCoidYv+4bjTH8kaY9imcZgCLXGEfqnwjvKhWNVIoCseLxGB+Qp7/BGxwwENF0+AdzBO7c2luSgvi0uGPCre3CO6Nz6pZz6oE+ykqA9cZty8ivk9HWo9RZro8knA2IQTneD9/BOkiWi2O1EytOtz8FuBeCrCVeYv7rX9dvVBTQO/o3oE8saY9HBUiBK0n6/9qZZzZ94yqvt9xaDCAemWBAx86KgtYhb/49XtZiZKqleGYfoRhWCmwKsHTTswWrjFAgsQkekSY76TGJ349sR1Js1YMGbeSuh36O+g/ajbXj+ov4LPccikyD65v+gzPEIV5NjccM/IiyA/8dJN0/liz1EOg9K4Z4dhy10qYv3MeSbHBH9hktXFmMekmbAOXQeLm0Evl5W18VhxA="};
 document.documentElement.classList.add('js');
 (function(){
 'use strict';
@@ -640,7 +690,7 @@ function render(){
   D._lastSal=lastSal; D._day=iso(T0);
 
   // hero
-  odo($('#fig'),pending);
+  odo($('#fig'),pending); D._pending=pending;
   $('#lede').innerHTML=pending<=0?'Nothing left to arrange. Every rupee from the next salary is yours.':sal.length?`Every rupee of card debt mapped to a pay cheque. <b>${sal.length} salar${sal.length===1?'y':'ies'}</b> of <b class="amt">${rs(P.amt)}</b> clear it by <b>${dlabel(lastSal)}</b>${after<0?`, with <b class="amt">${rs(-after)}</b> to spare`:''}.`:'Add your monthly salary in Edit to map the payoff.';
   const st=[['Total debt',debt,''],['Cash in hand',cash,''],['Incoming',incoming,''],[after<=0?'Surplus':'Shortfall',Math.abs(after),after<=0?'up':'']];
   $('#stats').innerHTML=st.map(([k,v,c])=>`<div class="stat spot ${c}"><span class="label">${k}</span><b class="amt">${c==='up'?'+':''}₹<span data-n="${v}">${first?'0':fmt(v)}</span></b></div>`).join('');
@@ -756,13 +806,28 @@ function setupOnce(){
   const nw=new Date();$('#hand').style.animationDelay=-(nw.getSeconds()+nw.getMilliseconds()/1000)+'s';
   const FULL=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],MFULL=['January','February','March','April','May','June','July','August','September','October','November','December'];
   $('#today').textContent=FULL[nw.getDay()]+', '+nw.getDate()+' '+MFULL[nw.getMonth()]+' '+nw.getFullYear();
+  // masked word reveal for headings
+  document.querySelectorAll('.head h2,.hero h1>span:not(.seal),.big>.label').forEach(h=>{if(h.dataset.split)return;h.dataset.split=1;
+    const words=h.textContent.trim().split(/\s+/);h.setAttribute('aria-label',h.textContent.trim());
+    h.innerHTML=words.map((w,i)=>`<span class="mw" aria-hidden="true"><span style="--w:${i}">${esc(w)}</span></span>`).join(' ')});
+  // letter roll for buttons and index links
+  const rollify=el=>{const node=[...el.childNodes].find(n=>n.nodeType===3&&n.textContent.trim());if(!node)return;const s=node.textContent.trim();
+    const row=()=>`<span>${[...s].map((c,i)=>`<i style="--c:${i}">${c===' '?' ':esc(c)}</i>`).join('')}</span>`;
+    const w=document.createElement('span');w.className='roll';w.setAttribute('aria-hidden','true');w.innerHTML=row()+row();
+    if(!el.getAttribute('aria-label'))el.setAttribute('aria-label',(el.textContent||'').trim());node.replaceWith(w)};
+  document.querySelectorAll('.cta,.rail a').forEach(rollify);
+  document.querySelectorAll('#edit>span:not(.pip)').forEach(sp=>{const b=sp.parentElement;b.setAttribute('aria-label','Edit');rollify(sp);sp.replaceWith(...sp.childNodes)});
   if(matchMedia('(hover:hover) and (pointer:fine)').matches){
-    let raf=0,last=null;
+    let raf=0,last=null,magEl=null;
     addEventListener('pointermove',e=>{last=e;if(raf)return;raf=requestAnimationFrame(()=>{raf=0;const t=last.target.closest&&last.target.closest('.cc,.spot');
       document.querySelectorAll('.cc.tilt').forEach(c=>{if(c!==t){c.classList.remove('tilt');c.style.setProperty('--rx','0deg');c.style.setProperty('--ry','0deg')}});
       if(!t)return;const r=t.getBoundingClientRect(),x=(last.clientX-r.left)/r.width,y=(last.clientY-r.top)/r.height;
       t.style.setProperty('--mx',(x*100).toFixed(1)+'%');t.style.setProperty('--my',(y*100).toFixed(1)+'%');
       if(t.classList.contains('cc')){t.classList.add('tilt');t.style.setProperty('--rx',((.5-y)*8).toFixed(2)+'deg');t.style.setProperty('--ry',((x-.5)*10).toFixed(2)+'deg')}})},{passive:true});
+    addEventListener('pointermove',e=>{const m=e.target.closest&&e.target.closest('.mag');
+      if(magEl&&magEl!==m){magEl.style.setProperty('--gx','0px');magEl.style.setProperty('--gy','0px')}
+      magEl=m;if(!m)return;const r=m.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2);
+      m.style.setProperty('--gx',Math.max(-8,Math.min(8,dx*.25)).toFixed(1)+'px');m.style.setProperty('--gy',Math.max(-8,Math.min(8,dy*.35)).toFixed(1)+'px')},{passive:true});
   }
   const priv=$('#priv');
   const setPriv=on=>{document.body.classList.toggle('private',on);priv.setAttribute('aria-pressed',on);$('#priv-t').textContent=on?'Show':'Hide';store.set('hpf-private',on?'1':'0')};
@@ -774,7 +839,8 @@ function setupOnce(){
   const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.dataset.s===e.target.id))}}),{rootMargin:'-40% 0px -55% 0px'});
   secs.forEach(([id])=>so.observe(document.getElementById(id)));
   const bar=$('#progress');
-  const onScroll=()=>{const h=document.documentElement;bar.style.transform='scaleX('+(h.scrollTop/(h.scrollHeight-h.clientHeight||1))+')'};
+  const wm=document.querySelector('.wm');
+  const onScroll=()=>{const h=document.documentElement;bar.style.transform='scaleX('+(h.scrollTop/(h.scrollHeight-h.clientHeight||1))+')';if(wm)wm.style.setProperty('--drift',(-h.scrollTop*.25).toFixed(1)+'px')};
   addEventListener('scroll',onScroll,{passive:true}); onScroll();
   setupEditor();
 }
@@ -790,7 +856,7 @@ async function unseal(blob){const pt=await crypto.subtle.decrypt({name:'AES-GCM'
 async function seal(obj){const iv=crypto.getRandomValues(new Uint8Array(12));const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},KEY,new TextEncoder().encode(JSON.stringify(obj)));return{iv:b64e(iv),ct:b64e(ct)}}
 
 /* ================= persistence ================= */
-const clean=()=>{const c=JSON.parse(JSON.stringify(D));delete c._lastSal;delete c._unsynced;delete c._day;return c};
+const clean=()=>{const c=JSON.parse(JSON.stringify(D));delete c._lastSal;delete c._unsynced;delete c._day;delete c._pending;return c};
 async function saveLocal(){
   if(BOOT.mode!=='enc'){store.set('hpf-local-plain',JSON.stringify(clean()));return}
   store.set('hpf-local',JSON.stringify(await seal(clean())));
@@ -895,8 +961,16 @@ async function start(){
   await pick();
   const g=$('#gate');
   if(!g.hidden){g.classList.add('out');setTimeout(()=>{g.hidden=true;g.classList.remove('out')},700)}
-  $('#app').hidden=false; $('#app').classList.add('enter');
-  setupOnce(); render(); countUp(); first=false;
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let seen=false;try{seen=sessionStorage.getItem('hpf-intro')==='1';sessionStorage.setItem('hpf-intro','1')}catch(e){}
+  const app=$('#app'); app.hidden=false;
+  setupOnce(); render(); first=false;
+  const reveal=()=>{app.classList.add('enter');$('.hero').classList.add('revealed');const f=$('#fig');f.dataset.sig='';odo(f,D._pending||0);countUp()};
+  if(reduce||seen){reveal();return}
+  const it=$('#intro'); it.hidden=false; const n=$('#intro-n'), t0=performance.now(), dur=1100;
+  const step=t=>{const p=Math.min(1,(t-t0)/dur), e=1-Math.pow(1-p,3); n.textContent=pad(Math.round(e*100)); it.style.setProperty('--p',e.toFixed(3));
+    if(p<1)requestAnimationFrame(step);else setTimeout(()=>{it.classList.add('lift');reveal();setTimeout(()=>{it.hidden=true},1000)},180)};
+  requestAnimationFrame(step);
 }
 if(!BOOT){document.body.textContent='No data.';return}
 if(BOOT.mode==='plain'){start();return}
