@@ -94,24 +94,19 @@ body.private .amt{filter:blur(8px)}
 .ring svg{width:100%;height:100%;display:block;transform:rotate(-90deg)}
 .ring-c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
 .ring-c b{font-size:80px;line-height:80px;font-weight:100;letter-spacing:-.02em}
-.ring-c .clock{font-size:16px;line-height:24px;font-weight:300;letter-spacing:.12em;color:var(--cream-2);margin-top:8px}
+.ring-c .clock{font-size:12px;line-height:16px;font-weight:400;letter-spacing:.12em;color:var(--cream-3);margin-top:8px}
 .ring-c .label{margin-top:8px}
 .seg{fill:none;stroke-width:8;stroke-linecap:butt}
 .dial-foot{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
 .pay{padding:8px;border-radius:4px;background:var(--veil);text-align:center}
-.pay b{display:block;font-size:16px;line-height:24px;font-weight:300;color:var(--cream);margin-top:8px;white-space:nowrap}
+.pay b{display:block;font-size:24px;line-height:32px;font-weight:200;color:var(--cream);margin-top:8px}
+.pay small{display:block;font-size:12px;line-height:16px;letter-spacing:.08em;color:var(--cream-3)}
+.pay.in small{color:var(--cream)}
 .pay.in{background:rgba(194,42,31,.5)}
 .pay.in b{color:var(--cream)}
 
-/* ---------- ticker ---------- */
-.ticker{height:48px;overflow:hidden;background:var(--grad)}
-.ticker-track{display:flex;width:max-content;animation:marq 48s linear infinite}
-.ticker span{display:flex;align-items:center;gap:16px;padding-right:16px;font-size:12px;line-height:48px;font-weight:400;letter-spacing:.32em;text-transform:uppercase;white-space:nowrap;color:var(--cream)}
-.ticker span::after{content:"";width:8px;height:8px;transform:rotate(45deg);background:var(--cream);opacity:.5}
-@keyframes marq{to{transform:translateX(-50%)}}
-
 /* ---------- shell ---------- */
-.shell{display:grid;grid-template-columns:160px 896px;gap:32px;padding-top:32px;padding-bottom:32px}
+.shell{display:grid;grid-template-columns:160px 896px;gap:32px;padding-bottom:32px}
 .rail{position:sticky;top:32px;align-self:start;display:flex;flex-direction:column;gap:16px}
 .rail ol{list-style:none;display:flex;flex-direction:column;gap:8px}
 .rail a{display:flex;align-items:center;gap:8px;height:32px;padding:0 8px;border-radius:4px;font-size:12px;line-height:16px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--tx-3);transition:color .3s var(--ease),background .3s var(--ease)}
@@ -151,7 +146,7 @@ main{display:grid;gap:32px;min-width:0}
 /* runway (dark) */
 .run{list-style:none;display:grid;gap:16px;margin-top:16px}
 .run li{display:grid;gap:8px}
-.run .top{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+.run .top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
 .run .top span{font-size:12px;line-height:16px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--cream-3)}
 .run .top b{font-weight:400}
 .bar{height:8px;border-radius:4px;background:var(--tint-2);overflow:hidden}
@@ -231,6 +226,9 @@ main{display:grid;gap:32px;min-width:0}
 .li .r b{font-weight:300;min-width:64px;text-align:right}
 .li.open{background:rgba(194,42,31,.1)}
 .li.open .nm{color:var(--red);font-weight:500}
+.li.recv{background:var(--surface-2)}
+.li.recv .nm{font-weight:500}
+.chipc.recv{background:var(--ink);color:var(--cream)}
 .cash{display:grid;grid-template-columns:128px 128px minmax(0,1fr);gap:16px;margin-top:16px}
 .cash div{padding:16px;border-radius:4px;background:var(--tint)}
 .cash b{display:block;margin-top:8px;font-size:24px;line-height:32px;font-weight:200;white-space:nowrap}
@@ -414,14 +412,12 @@ footer p{font-size:12px;line-height:16px;letter-spacing:.08em;color:var(--tx-3)}
           <circle cx="152" cy="152" r="112" fill="none" stroke="rgba(244,236,223,.08)" stroke-width="2"/>
           <circle id="time-ring" cx="152" cy="152" r="112" fill="none" stroke="#CFC2B1" stroke-width="2" stroke-linecap="round" stroke-dasharray="703.7" stroke-dashoffset="703.7" style="transition:stroke-dashoffset 1.6s cubic-bezier(.2,.8,.2,1)"/>
         </svg>
-        <div class="ring-c"><b id="days">00</b><span class="label">days</span><span class="clock" id="clock">00:00:00</span></div>
+        <div class="ring-c"><b id="days">00</b><span class="label">days left</span><span class="clock" id="clock">00:00:00</span></div>
       </div>
       <div class="dial-foot" id="pays"></div>
     </aside>
   </section>
 </header>
-
-<div class="ticker" aria-hidden="true"><div class="ticker-track" id="ticker"></div></div>
 
 <div class="wrap shell">
   <nav class="rail" aria-label="Sections">
@@ -480,7 +476,7 @@ footer p{font-size:12px;line-height:16px;letter-spacing:.08em;color:var(--tx-3)}
 </div>
 
 <script>
-const BOOT = {"mode": "enc", "iter": 600000, "salt": "/k5JHXn+pxkxQ2VXIwWi3w==", "iv": "GiJOXTEhc51YWNVk", "ct": "6ceIFjHiYp2y5CqzG1JF8Tg/f+md3nG7HDWiI3PDgf6BMRul+eplzsBlC5xJoHMYGElDU4klN5WnqksPPsVns4TWsGz5nCTFw0rJuwfJ+aO2jjYQHzlKhYDL/4KG1QQKb2VZ5knXArhuMoTXyFcXZL/rmcjVfZjYiA0Xl5Gb8rz5nD/rLaBVKMOgbH88Qx3AGnKKQ+yLsFQR7jJd0oVa3pgMUnkkPzEk7XdJYrK6aGXv0SufqiqvXnbAJJFxeg6qWCbYgngr2vMtXtx2uVXbKg5HXe27+U8Hw0MzOx5lHoIfDXWEsJ8xaxdjgvDTOdZ+d6FAfiKutlbOzm4eA3G/Efl+p+IZ/hxIXmyRwCfqFyvZl2y6B1fngqDTFpxZLlTx22dTLo+gGsaUtQCWhFiG8uj/zInH7MdApTpr25aTDuC4FpsEo3Wki/V+V44NF1GwS/4gcz5FHoRszXsOH1nMRhNwTqevCylzfntzsO+j7jOPGWR9y6hi2y/lVaM26bk8qt4a0ag/54eu2qHB6bGgjuY6PkkCAGpnevH7YTENUNdG2Phfug1Ris+4oLMeqQS8tEZ10kQm6BKO4wPY5J9QA7KNIg0XahBzf4H/dSqROp5/dYUoXXcffWjlPF62RsMpIoKN8Y9wJCYoNzwaB9Tyyqgr5WoOD8Dtuh69zR66Tqbippk7M1CAhG5E3Xgp5lKi6RBFK4rsUHGY67zYHY/L+65CYA47Ox3PsqvbU8Ldf+kPMe6w3X1VmKlFSYYSVMjrbjqSqHG8AMPXxcVihUX6+CJunif9vbVgkL1yaenWolCjyGDKA2eJo7UXoX6sQZdXwzYdIgy64NrSSIV2Akldv1pknaS+wAyXPxc6K0W64llz3dSBAuBE25Wrrf7RbiWX6R4SIvNfIbPOHXgZfP2aiEJs9FWce19A8nitLTmJEl0ubSZfwlRCZkiC7So5ap+1zTMclqPYO72i0595fhHSxDpVR2zONtSHFVnsi2gUqQyUopz2vcUn0z78zsJX9RPqvJdWa0h7nrY63JZKsC1cVZ5lkAdimF5oATBe5ntU5VDUmKPNVlENcst1JpNL9KD3/xPrtbIk2hgUTiq1shb7sUQ56TCHb8+SCt/vost+1A2OnPK8z8OZdbeEreJBEFbDAlBslqbit69KfP7EuxkhonR2GNchkpM5RtikTi0vAXo36VbQGftFkeZUHRb6jw069fjEDx6CrUUpNH1O4Pejv8M3hanJL2A5DqjAztWTaQn6fwBUr5aAjaR3ea6eCfV+UF0VT+fiZRNDdrpJ8Ors+a0aoloy0aSucGDPzQLt/csCngKHgykDSAIanjTUDScr3jffQ5oZuvKwdDWDFlVBDEgdtfqGLwgGTeIgf2jF51ArSNtrlPN1F+pSrEgK/usDkEI5pxxLTW51QOLKd6q+IXCZb0ALG3T8DlF9Fk4ZDV1E72UASPqYlYUZOmr8DalIAAyFjkzErmIY/28as4/GRTgPBDBigURcK/RkZjipE5C9sQhWLWrNzktJzfba36oYAFhe3FwtZHIVEnIn087OtIpmqFRKklb4UcvZET2PneRjBOR0dwG4Kk6M2lT7LzZf1cbOrbRKT/RFr8cO35Xl4p21P6bXD9piD+eb5RtG9GnR8BB79m9TiyGqRv08gUEnecRyafoxN1DP28W6JUi8y9tOffLNkjSrzMVYTq8W7RJQ5zrkkO/VBnwx6KZQSDlmdzXUP8TOH1UWw5En+YyTKmbukRPnUBb0t/CcQAgKbFHwnuGUPAe9b1gp3HQIgRT0+snVcbp9Jd2wxSQ8u2MUgqIUDR38L+sS//unfjpjWdfSxoMAf9zv5ebk"};
+const BOOT = {"mode": "enc", "iter": 600000, "salt": "/k5JHXn+pxkxQ2VXIwWi3w==", "iv": "pY4VjQWM6NTP78Cv", "ct": "EvoPEh7+ECaHPZQNKc42cLaVBQ60699NzDjBmmwiQLTeSchzxrW1aYnWG4zlyM0xVvCk8dNIP4i916B/7M3QMCM3SBmPHThz2AbSG0eTCCfz9um/XQz5BCa1ddEdQ3HbgyvgEKEl5o0bo17G7U3YfJVcSFzvEOC/XdlvHYMgqajFMBCyILBWTouEj5MwruuVN8D4AzhNYd4cd87aVFNhKrwKBNFdy2o/bLVEWABPkDwOM6cgFnlEFFPly2pnllp1S9+jGdBT7VqZfFdVyFTgFdt0cdKuf8cyKQubeWZlEHeYf0Zza6Ot1kvVaYR/o1QODUAQnpgYjFjCKeH2rvJf9wD3LGyN/1oTiuqF47TSV6mECKd7UfKQYlb4mJB5hkcmVxCC4CzXJSdWNPYCA5yhiUWFBfeh7qmWF/T1t2wvnn9941O5rn8Hn6RYgUONjqoWLT/iZU9iW+zHlXnEYuzSqfXfvRB4RKClFNNJXLyU1dcx2fj8cZQ1OTl0ThQ/oi0sb8vxPtElUIpfdYcY8k41VKK+ZmGv4WJSJPgRCBCeZX7/nEHdCoZHXbCphxTL+f44xquuVMn7P0lQbMHwrMHgN1rqBnwId2UnGvydpdUXi6GhunkfESiGvuGUVYXDB4umsWgDwyQqePq/dqnpurse1pvt8lThw6L3VHH8kzazn7kdB/1fCP1lTQRJ3osQNnjzYiOOX7gFu0gszbtqkSPMIAJ/kCdmIly07tccVP2g5z5zvAKJuscro2xH3UvJLXcAE5k41jEGD1wVpiifNzgiakYYc8Jz9a/7jmakBXJIApPO6SeoWl6Dj61Uw+rZc1JZ0RCHcD8rm8h4Td1piIN3syXfvLJWMpk87NR1cFAa+CW98tv3cirZQJps2E9kpbyHwgbb916qqFRGOyWSvEZvK63J7wZ1oNHsi3wClIQrKDrGo+l/4R2nBzvhlcQ4aW+5ol10YAHoEM2p0craF2l8fgsUf7g7+FLyBiEKLcEoKfuj0PVcGOZFe3YocGRjGGbJ19fKdqNC63uWgqQOTxMPBRSPVOE7iC7DXMABCHfB0bj+u2EXIkVi0zDjEkJRwfhUioxUr+O9gveWv/D3kiWKp9CNjgcSfEE6FUVy53SSfoou3rTVXkHssdLkhWyIPlPaUqIcXvYfl5WnPbuvTCCmDAmYZKUMWgDjOhpIgmVuJUQYido1D49PoJX+VMRQtGafqm+6VfAPBeHJuBKyIixgvAd5avHcG04xAJA9Xe3uDiUsSDbzWcXZIN5vsQoU67Lhh/E5eRsGSz9uiMQOx00UXLo5QU0XPqLB/iRlrdFUFmCaoAe2xUs3LaeQY2aBtSleEcCTGNsl3GhXTi6SpHJnFIvneT+b1ch7pM9wZ2vQLM+z573O/dyrhRLd7G/h6fYQkc1DyQzrxe2UwnWx9KIdRnYSBa2QYL/1kmMW58P1hnNaWmQ6qpobOCu9IxV8oBEcaWbDhnUtg6yz9mS0EgEP/5AloX9EHmjKepR53aWjBgf5SGqHGYx06k+M1nEsZKBN2RDINkbNBvb8sKtLpHrlRL6RT5ZQXlhOuPsD48/kTzn646H5xdEsOTtoGpqtKzy+s8We9WpISWh348i3pKxmH2iku5xRTMrUsy596R0KrG4oVWxmvBVyCGCnbzA6H/alIQyY2FLxuHaOdbhFTHfiJWfXpf18g6/avFM3MocGhE8lm6wAdap5+zNf5AP5txOteUqqrKanc4l/jhIWlwvD+gAbyL1SKEdhfMdt/DgDaLvMsH1nqeyNXfSYiHfSlv4OlptVOnrNnExcnWzFo5TDlhyzBcdpaauVMDYxacQeNwTHCQiqu5sW/qhPKb8="};
 document.documentElement.classList.add('js');
 (function(){
 'use strict';
@@ -495,10 +491,15 @@ const DOW=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 const dlabel=d=>ok(d)?d.getDate()+' '+MON[d.getMonth()]+' '+d.getFullYear():'—';
 const dshort=d=>ok(d)?d.getDate()+' '+MON[d.getMonth()]:'—';
 const pad=n=>String(n).padStart(2,'0');
+const sfmt=v=>(+v<0?'-':'')+fmt(v);
 const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 function left(t){const ms=t-Date.now();if(!(ms>0))return null;const s=Math.floor(ms/1000);return{d:Math.floor(s/86400),h:Math.floor(s%86400/3600),m:Math.floor(s%3600/60),s:s%60}}
-function daysTxt(t,pre){if(!ok(t))return '—';const l=left(t);if(!l)return 'Received';if(l.d===0)return 'Today';return (pre||'')+l.d+(l.d===1?' day':' days')}
+function dleft(t){const n=new Date();return Math.round((new Date(t.getFullYear(),t.getMonth(),t.getDate())-new Date(n.getFullYear(),n.getMonth(),n.getDate()))/864e5)}
+function dfmt(t,f){if(!ok(t))return '—';const n=dleft(t);
+  if(f==='num')return n<0?'✓':String(n);
+  if(f==='sub')return n<0?'received':n===0?'today':n===1?'day left':'days left';
+  return n<0?'Received':n===0?'Today':n+(n===1?' day left':' days left')}
 function cd(t){if(!ok(t))return '—';const l=left(t);return l?l.d+'d '+pad(l.h)+'h '+pad(l.m)+'m '+pad(l.s)+'s':'Passed'}
 const ICON_CHECK='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>';
 const ICON_DEL='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M3 4h10M6 4V2.5h4V4M4.5 4l.5 9.5h6l.5-9.5"/></svg>';
@@ -534,7 +535,7 @@ function render(){
   $('#segs').innerHTML=(sal.length?sal:[{date:''}]).map((s,i)=>{const got=ok(pd(s.date))&&pd(s.date)<=now;
     return `<circle class="seg" cx="152" cy="152" r="${R}" stroke="${got?'url(#g-red)':'rgba(244,236,223,.22)'}" stroke-dasharray="${segLen} ${C-segLen}" stroke-dashoffset="${-(i*(segLen+gap))}"/>`}).join('');
   $('#pays').style.gridTemplateColumns=`repeat(${Math.min(Math.max(sal.length,1),4)},1fr)`;
-  $('#pays').innerHTML=sal.map(s=>{const d=pd(s.date),got=d<=now;return `<div class="pay ${got?'in':''}"><span class="label">${dshort(d)}</span><b data-days="${esc(s.date)}">${daysTxt(d)}</b></div>`}).join('');
+  $('#pays').innerHTML=sal.map(s=>{const d=pd(s.date),got=d<=now;return `<div class="pay ${got?'in':''}"><span class="label">${dshort(d)}</span><b data-days="${esc(s.date)}" data-f="num">${dfmt(d,'num')}</b><small data-days="${esc(s.date)}" data-f="sub">${dfmt(d,'sub')}</small></div>`}).join('');
   const start=pd(D.planStart), span=lastSal-start;
   const frac=span>0?Math.min(1,Math.max(0,(now-start)/span)):0;
   setTimeout(()=>{$('#time-ring').style.strokeDashoffset=String(703.7*(1-frac))},200);
@@ -549,7 +550,7 @@ function render(){
 
   // runway
   let rem=pending; const steps=[{k:'Now · after cash in hand',v:rem}];
-  sal.forEach(s=>{rem-=+s.amt||0;steps.push({k:'After '+dshort(pd(s.date))+' salary · <span data-days="'+esc(s.date)+'" data-pre="in ">'+daysTxt(pd(s.date),'in ')+'</span>',v:rem})});
+  sal.forEach(s=>{rem-=+s.amt||0;steps.push({k:'After '+dshort(pd(s.date))+' salary · <span data-days="'+esc(s.date)+'">'+dfmt(pd(s.date))+'</span>',v:rem})});
   const pz=Math.abs(pending)||1;
   $('#run').innerHTML=steps.map((s,i)=>{const plus=s.v<0;const w=plus?Math.min(1,-s.v/pz*4):Math.min(1,s.v/pz);
     return `<li><div class="top"><span>${s.k}</span><b class="amt">${plus?'+'+rs(-s.v)+' spare':rs(s.v)}</b></div><div class="bar ${plus?'plus':''}"><i style="--w:${Math.max(0,w).toFixed(4)};transition-delay:${i*160}ms"></i></div></li>`}).join('');
@@ -572,9 +573,9 @@ function render(){
   // calendar
   const evs=[];
   cards.forEach(c=>{if(ok(pd(c.due)))evs.push({d:c.due,t:c.bank+' card due',s:+c.owed>0?'Min due '+rs(c.minDue)+(c.stmt?' · statement '+String(c.stmt).replace(' monthly',''):''):'No balance · clear',a:+c.owed>0?rs(c.owed):'Clear',k:'due'})});
-  sal.forEach((s,i)=>{const last=i===sal.length-1&&after<=0;if(ok(pd(s.date)))evs.push({d:s.date,t:last?'Salary · debt-free':'Salary credit',s:last?'Final cheque clears the plan':'Salary '+(i+1)+' of '+sal.length,a:'+'+rs(s.amt),k:last?'goal':'sal',plus:true})});
+  sal.forEach((s,i)=>{const last=i===sal.length-1&&after<=0;if(ok(pd(s.date)))evs.push({d:s.date,t:last?'Salary · debt-free':'Salary credit',s:(last?'Final cheque clears the plan':'Salary '+(i+1)+' of '+sal.length),dl:s.date,a:'+'+rs(s.amt),k:last?'goal':'sal',plus:true})});
   evs.sort((a,b)=>pd(a.d)-pd(b.d));
-  $('#events').innerHTML=evs.map(e=>{const d=pd(e.d);return `<li class="ev ${e.k}"><div class="d"><span class="label">${MON[d.getMonth()]}</span><b>${pad(d.getDate())}</b></div><div class="t"><b>${esc(e.t)}</b><span class="amt">${DOW[d.getDay()]} · ${esc(e.s)}</span></div><span class="a amt ${e.plus?'plus':''}">${e.a}</span><span class="c"><span class="chipc ${e.k==='due'&&d-now<soon&&d>now?'hot':''}" data-cd="${esc(e.d)}">${cd(d)}</span></span></li>`}).join('');
+  $('#events').innerHTML=evs.map(e=>{const d=pd(e.d);return `<li class="ev ${e.k}"><div class="d"><span class="label">${MON[d.getMonth()]}</span><b>${pad(d.getDate())}</b></div><div class="t"><b>${esc(e.t)}</b><span class="amt">${DOW[d.getDay()]} · ${esc(e.s)}${e.dl?` · <span data-days="${esc(e.dl)}">${dfmt(d)}</span>`:''}</span></div><span class="a amt ${e.plus?'plus':''}">${e.a}</span><span class="c"><span class="chipc ${e.k==='due'&&d-now<soon&&d>now?'hot':''}" data-cd="${esc(e.d)}">${cd(d)}</span></span></li>`}).join('');
   const t0=new Date(now.getFullYear(),now.getMonth(),now.getDate());
   const tEnd=evs.length?pd(evs[evs.length-1].d):lastSal; const tsp=Math.max(tEnd-t0,864e5);
   const pos=d=>Math.min(1,Math.max(0,(pd(d)-t0)/tsp));
@@ -584,8 +585,8 @@ function render(){
   $('#track').innerHTML='<span class="line"></span><span class="fill"></span>'+tk+mk(0,'now','Today')+evs.filter(e=>pd(e.d)>=t0).map(e=>mk(pos(e.d),e.k==='due'?'':'sal',e.t+' · '+e.d)).join('');
 
   // ledger
-  $('#others').innerHTML=others.map(o=>{const has=o.amt!==null&&o.amt!==''&&o.amt!==undefined;const st=!has?'No entry':+o.amt>0?'Open':'Clear';
-    return `<li class="li ${+o.amt>0?'open':''}"><span class="nm">${esc(o.name)}</span><span class="r"><b class="amt">${has?rs(o.amt):'—'}</b><span class="chipc ${+o.amt>0?'hot':''}">${st}</span></span></li>`}).join('');
+  $('#others').innerHTML=others.map(o=>{const has=o.amt!==null&&o.amt!==''&&o.amt!==undefined;const st=!has?'No entry':+o.amt>0?'You owe':+o.amt<0?'Owes you':'Clear';
+    return `<li class="li ${+o.amt>0?'open':+o.amt<0?'recv':''}"><span class="nm">${esc(o.name)}</span><span class="r"><b class="amt">${has?rs(o.amt):'—'}</b><span class="chipc ${+o.amt>0?'hot':+o.amt<0?'recv':''}">${st}</span></span></li>`}).join('');
   $('#cash').innerHTML=bal.map(b=>`<div><span class="label">${esc(b.name)}</span><b class="amt">${rs(b.amt)}</b></div>`).join('');
   $('#cash-t').textContent=rs(cash);
   $('#sa').style.gridTemplateColumns=`repeat(${Math.min(Math.max((D.sa||[]).length,1),4)},1fr)`;
@@ -600,10 +601,11 @@ function tickAll(){
   const n=new Date();
   $('#now-s').textContent=DOW[n.getDay()]+' · '+pad(n.getDate())+'.'+pad(n.getMonth()+1)+' · '+pad(n.getHours())+':'+pad(n.getMinutes());
   const l=ok(D._lastSal)?left(D._lastSal):null;
-  $('#days').textContent=l?pad(l.d):'00';
-  $('#clock').textContent=l?pad(l.h)+':'+pad(l.m)+':'+pad(l.s):(ok(D._lastSal)?'Debt-free':'—');
+  const dl=ok(D._lastSal)?dleft(D._lastSal):-1;
+  $('#days').textContent=dl>0?pad(dl):dl===0?'00':'✓';
+  $('#clock').textContent=l?'Exact '+l.d+'d '+pad(l.h)+':'+pad(l.m)+':'+pad(l.s):(ok(D._lastSal)?'Debt-free':'—');
   document.querySelectorAll('[data-cd]').forEach(e=>{e.textContent=cd(pd(e.dataset.cd))});
-  document.querySelectorAll('[data-days]').forEach(e=>{const d=pd(e.dataset.days);e.textContent=daysTxt(d,e.dataset.pre);const t=e.closest('.pay');if(t)t.classList.toggle('in',!left(d))});
+  document.querySelectorAll('[data-days]').forEach(e=>{const d=pd(e.dataset.days);e.textContent=dfmt(d,e.dataset.f);const t=e.closest('.pay');if(t)t.classList.toggle('in',dleft(d)<0)});
 }
 
 function countUp(){
@@ -616,8 +618,6 @@ function countUp(){
 }
 
 function setupOnce(){
-  const words=['Pay in full','Never the minimum','Cash is armour','Clear the deck','Own the number','Stay liquid','Debt is weight'];
-  $('#ticker').innerHTML=[...words,...words].map(w=>`<span>${w}</span>`).join('');
   const secs=[['position','Position'],['deck','The deck'],['calendar','Calendar'],['ledger','Ledger']];
   $('#rail').innerHTML=secs.map(([id,t],i)=>`<li><a href="#${id}" data-s="${id}"><i>${pad(i+1)}</i>${t}</a></li>`).join('');
   setInterval(tickAll,1000);
@@ -678,7 +678,7 @@ const SCHEMA=[
 const getArr=k=>D[k]=D[k]||[];
 function fieldHTML(g,i,[key,lab,type],row){
   const v=row[key]; const val=v==null?'':v;
-  return `<label class="f"><span>${lab}</span><input data-g="${g.k}" data-i="${i}" data-key="${key}" data-type="${type}" type="${type==='num'?'text':type}" ${type==='num'?'inputmode="numeric"':''} value="${esc(type==='num'&&val!==''?fmt(val):val)}"></label>`;
+  return `<label class="f"><span>${lab}${g.k==='others'&&key==='amt'?' · minus = owes you':''}</span><input data-g="${g.k}" data-i="${i}" data-key="${key}" data-type="${type}" type="${type==='num'?'text':type}" ${type==='num'?'inputmode="numeric"':''} value="${esc(type==='num'&&val!==''?sfmt(val):val)}"></label>`;
 }
 function buildEditor(){
   $('#dr-body').innerHTML=SCHEMA.map(g=>{const arr=getArr(g.k);
@@ -710,7 +710,7 @@ function setupEditor(){
     if(el.dataset.key==='bank'||el.dataset.key==='n'){const h=el.closest('.er').querySelector('.er-top b');if(h)h.textContent=el.value}
     touched();
   });
-  body.addEventListener('focusout',e=>{const el=e.target;if(el.dataset&&el.dataset.type==='num'){const row=getArr(el.dataset.g)[+el.dataset.i];if(row){const v=row[el.dataset.key];el.value=v==null?'':fmt(v)}}});
+  body.addEventListener('focusout',e=>{const el=e.target;if(el.dataset&&el.dataset.type==='num'){const row=getArr(el.dataset.g)[+el.dataset.i];if(row){const v=row[el.dataset.key];el.value=v==null?'':sfmt(v)}}});
   body.addEventListener('click',e=>{
     const add=e.target.closest('[data-add]'), del=e.target.closest('[data-del]');
     if(add){const g=SCHEMA.find(s=>s.k===add.dataset.add);getArr(g.k).push(g.add());touched();buildEditor();
