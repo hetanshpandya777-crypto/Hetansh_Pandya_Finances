@@ -482,6 +482,48 @@ a:hover>.roll i,button:hover>.roll i,a:focus-visible>.roll i,button:focus-visibl
 /* drifting watermark */
 .wm{transform:translateX(var(--drift,0))}
 @media (prefers-reduced-motion:reduce){.intro{display:none!important}.mw>span{transform:none!important}.roll i{transition:none}}
+
+/* ================= intensity layer ================= */
+@property --sx{syntax:'<percentage>';inherits:false;initial-value:50%}
+.hero-top{grid-column:1/-1;position:relative}
+.hero .figure{font-size:176px;line-height:176px;letter-spacing:-.04em;position:relative;transform:translateY(var(--lift,0));opacity:var(--fade,1)}
+.heat{position:absolute;left:-8%;top:-24%;width:72%;height:148%;z-index:-1;border-radius:50%;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(194,42,31,.26),rgba(194,42,31,.08) 55%,transparent);filter:blur(16px);animation:breathe 4s ease-in-out infinite}
+@keyframes breathe{0%,100%{opacity:.6;transform:scale(.96)}50%{opacity:1;transform:scale(1.04)}}
+.hero-left{min-width:0}
+.hero-left .lede{margin-top:0}
+.hit{display:grid;grid-template-columns:16px 1fr auto auto;align-items:center;gap:16px;height:64px;margin-top:16px;padding:0 16px;border-radius:8px;color:var(--cream);
+  background:radial-gradient(120% 200% at 0% 50%,rgba(240,96,77,.35),transparent 60%),linear-gradient(100deg,#3D0C10,#7A1A1A 60%,#9D0D1D);box-shadow:0 16px 32px -16px rgba(157,13,29,.7)}
+.hit[hidden]{display:none}
+.hit .label{color:var(--blush)}
+.hit b{display:block;margin-top:0;font-size:16px;line-height:24px;font-weight:400;letter-spacing:.16em;text-transform:uppercase}
+.hit-k{display:grid;gap:0}
+.hit-a{font-size:16px;line-height:24px;font-weight:300}
+.hit-cd{display:inline-flex;align-items:center;height:32px;padding:0 8px;border-radius:4px;background:rgba(18,13,11,.45);font-size:14px;line-height:24px;font-weight:300;letter-spacing:.08em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pulse{width:16px;height:16px;border-radius:50%;background:var(--ember);box-shadow:0 0 0 0 rgba(240,96,77,.7);animation:alarm 1.6s ease-out infinite}
+@keyframes alarm{0%{box-shadow:0 0 0 0 rgba(240,96,77,.7)}70%{box-shadow:0 0 0 12px rgba(240,96,77,0)}100%{box-shadow:0 0 0 0 rgba(240,96,77,0)}}
+.dial::after{content:"";position:absolute;inset:0;border-radius:8px;pointer-events:none;box-shadow:inset 0 0 64px rgba(194,42,31,.18);animation:breathe 4s ease-in-out infinite}
+/* ghost section numbers */
+.sec{position:relative}
+.sec::before{content:attr(data-ghost);position:absolute;right:0;top:-48px;z-index:-1;font-size:240px;line-height:240px;font-weight:100;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1px rgba(194,42,31,.12);pointer-events:none;transform:translateY(var(--gy,0))}
+/* moving stage light */
+#deck .deck::before{background:radial-gradient(48% 64% at var(--sx) 0%,rgba(194,42,31,.42),transparent 70%),linear-gradient(transparent 60%,rgba(244,236,223,.04)),repeating-linear-gradient(90deg,rgba(244,236,223,.035) 0 1px,transparent 1px 64px),var(--ink) var(--grain-dark);animation:sweepx 9s ease-in-out infinite alternate}
+@keyframes sweepx{from{--sx:16%}to{--sx:84%}}
+/* cursor heat on the whole page */
+.glare{position:fixed;left:0;top:0;width:640px;height:640px;margin:-320px 0 0 -320px;border-radius:50%;pointer-events:none;z-index:1;mix-blend-mode:multiply;opacity:0;transition:opacity .6s var(--ease);
+  background:radial-gradient(closest-side,rgba(194,42,31,.07),transparent);transform:translate3d(var(--cx,-999px),var(--cy,-999px),0)}
+.glare.on{opacity:1}
+@media (max-width:1151px){.hero .figure{font-size:128px;line-height:128px}}
+@media (max-width:959px){.hero .figure{font-size:96px;line-height:96px}.sec::before{font-size:160px;line-height:160px;top:-32px}}
+@media (max-width:719px){
+  .hero .figure{font-size:56px;line-height:64px}
+  .hit{grid-template-columns:16px 1fr auto;height:auto;padding:16px;row-gap:8px}
+  .hit .hit-a{grid-column:2}
+  .hit .hit-cd{grid-column:2 / -1;justify-self:start}
+  .sec::before{font-size:96px;line-height:96px;top:-16px}
+  .glare{display:none}
+}
+@media (prefers-reduced-motion:reduce){.heat,.pulse,.dial::after,#deck .deck::before{animation:none}}
 @media (hover:none),(pointer:coarse){.cc{--rx:0deg!important;--ry:0deg!important}}
 @media (prefers-reduced-motion:reduce){#hand,.gate .crest::before{animation:none}.strip{transition:none}}
 </style>
@@ -501,6 +543,7 @@ a:hover>.roll i,button:hover>.roll i,a:focus-visible>.roll i,button:focus-visibl
           <g class="lg-mono" fill="url(#lg-ink3)"><path d="M17.27 23.1 22.63 23.45Q24.13 20.03 26.48 20.03Q26.92 20.03 27.07 20.44L27.11 20.56Q25.19 20.56 24.1 23.35Q27.26 22.85 28.55 20.66Q29.05 19.78 29.05 19.25Q29.05 17.99 28.17 17.99Q28.36 17.46 28.92 17.46Q29.99 17.46 29.99 18.92Q29.99 20.38 28.83 21.75Q27.14 23.79 23.82 24.14Q23.13 26.39 22.69 29.77Q22.25 33.16 22.19 33.57Q23.38 32.72 26.29 30.78Q29.2 28.83 30.08 28.24Q31.49 23.13 33.73 19.78Q35.97 16.43 38.45 16.43Q39.29 16.43 39.78 16.96Q40.26 17.49 40.26 18.34Q40.26 20.63 38.07 23.01Q35.88 25.39 31.96 28.15Q30.55 33.82 30.55 39.11Q30.55 43.81 31.9 46.13Q32.96 47.94 34.78 47.94Q34.59 48.57 33.9 48.57Q31.8 48.57 30.52 46.88Q28.58 44.37 28.58 38.8Q28.58 34.47 29.71 29.71Q22.63 34.41 22.03 34.82Q21.09 41.12 19.62 43.4Q18.21 45.53 16.05 45.53Q15.04 45.53 14.45 44.84Q13.85 44.15 13.85 42.99Q13.85 39.83 19.9 35.26Q21.25 26.95 22.31 24.2L17.64 23.85Q13.85 23.85 12.22 26.74Q11.44 28.18 11.44 29.62Q11.44 30.37 11.63 31.09Q12.22 33.31 13.98 33.31Q13.98 33.57 13.74 33.78Q13.51 34 13.13 34Q11.13 34 10.34 31.94Q10 31.03 10 29.87Q10 28.71 10.66 27.24Q11.94 24.29 14.98 23.41Q16.05 23.1 17.27 23.1ZM39.45 18.31Q39.45 17.12 38.45 17.12Q36.82 17.12 35.2 19.77Q33.59 22.41 32.4 26.61Q35.75 24.17 37.6 22.15Q39.45 20.13 39.45 18.31ZM14.67 43.03Q14.67 44.75 16 44.75Q17.33 44.75 18.15 42.65Q18.96 40.55 19.68 36.51Q14.67 40.39 14.67 43.03Z"></path><path d="M41.47 36.34Q38.81 35.62 38.81 33.3Q38.81 32.39 39.29 31.91Q39.78 31.42 40.12 31.42Q40.69 31.42 40.78 31.77L40.81 31.89Q40 31.89 39.68 32.8Q39.59 33.11 39.59 33.43Q39.59 34.24 40.23 34.77Q40.87 35.31 41.63 35.53Q42.69 29.2 43 27.88Q44.19 23.06 46.39 22.56Q46.67 22.49 46.95 22.49Q47.42 22.49 47.58 22.87L47.61 23.03Q46.29 23.03 45.57 24.47Q44.88 25.91 44.62 27.66Q44.35 29.42 44.23 30.42Q44.1 31.42 43.93 33.07Q43.76 34.71 43.63 35.74Q47.48 35.62 49.99 32.33Q52.09 29.57 52.09 26.35Q52.09 22.71 49.52 21.11Q48.02 20.21 45.85 20.21Q39.78 20.21 36.61 24.53Q34.42 27.47 34.42 31.11Q34.42 34.68 36.3 36.15Q37.15 36.84 38.24 36.84Q37.96 37.56 37.27 37.56Q34.64 37.56 33.54 34.87Q32.95 33.43 32.95 31.77Q32.95 30.11 33.51 28.26Q34.86 23.87 38.56 21.46Q41.66 19.42 45.85 19.42Q51.15 19.42 53.09 22.84Q54 24.4 54 26.03Q54 27.66 53.47 29.26Q52.28 32.83 49.14 34.9Q46.61 36.53 43.54 36.56Q42.6 43.2 40.43 45.86Q39.59 46.93 38.27 47.59Q36.96 48.24 35.36 48.24Q33.76 48.24 32.63 47.68Q31.51 47.12 31.04 46.24Q30.32 44.95 30.32 43.89Q30.32 42.82 30.63 41.9Q30.94 40.98 31.54 40.08Q32.13 39.19 33.1 38.63Q34.08 38.06 35.2 38.06Q35.86 38.06 36.05 38.5L36.14 38.66Q33.42 38.66 32.01 40.98Q31.16 42.32 31.16 43.67Q31.16 44.33 31.35 44.95Q32.01 47.4 34.76 47.4Q35.99 47.4 36.99 46.77Q37.99 46.15 38.66 45.19Q39.34 44.23 39.9 42.67Q40.75 40.32 41.47 36.34Z"></path></g>
         </svg><span class="label">Reconciling the ledger</span><b id="intro-n">00</b></div></div>
 <div class="glow" aria-hidden="true"></div>
+<div class="glare" id="glare" aria-hidden="true"></div>
 
 <div class="gate" id="gate" hidden>
   <form id="gate-f" autocomplete="off">
@@ -548,15 +591,18 @@ a:hover>.roll i,button:hover>.roll i,a:focus-visible>.roll i,button:focus-visibl
   </div>
   <section class="hero" id="top">
     <span class="wm" aria-hidden="true">Finances</span>
-    <div>
+    <div class="hero-top">
       <h1><span>Hetansh Pandya</span><i>/</i><span>Finances</span><span class="seal"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg>Encrypted</span></h1>
       <div class="big">
         <span class="label">Left to arrange · after cash in hand</span>
-        <span class="figure amt"><span class="cur">₹</span><span class="odo" id="fig" aria-live="polite"></span></span>
+        <span class="figure amt"><span class="heat" aria-hidden="true"></span><span class="cur">₹</span><span class="odo" id="fig" aria-live="polite"></span></span>
       </div>
+    </div>
+    <div class="hero-left">
       <p class="lede" id="lede"></p>
       <div class="stats stg" id="stats"></div>
       <div class="cta-row"><a class="cta mag" href="#position">See the plan<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><span class="label" id="today"></span></div>
+      <a class="hit mag" id="hit" href="#deck" hidden><span class="pulse" aria-hidden="true"></span><span class="hit-k"><span class="label">Next payment</span><b id="hit-name"></b></span><span class="hit-a amt" id="hit-amt"></span><span class="hit-cd" id="hit-cd" data-cd=""></span></a>
     </div>
     <aside class="dial hud" aria-label="Debt-free countdown">
       <div class="dial-top"><span class="label red">Debt-free in</span><span class="label" id="target-d"></span></div>
@@ -583,7 +629,7 @@ a:hover>.roll i,button:hover>.roll i,a:focus-visible>.roll i,button:focus-visibl
     <div class="now"><span class="label" id="asof-k">Snapshot</span><b id="asof"></b></div>
   </nav>
   <main>
-    <section class="sec rv" id="position">
+    <section class="sec rv" id="position" data-ghost="01">
       <div class="head"><span class="n" aria-hidden="true">01</span><div><span class="label red">Position</span><h2>Where it stands</h2></div></div>
       <div class="two">
         <div class="panel col spot"><h3>Where the debt sits</h3><div class="stack" id="stack"></div><ul class="rows" id="comp"></ul><div class="gauges" id="gauges"></div></div>
@@ -591,18 +637,18 @@ a:hover>.roll i,button:hover>.roll i,a:focus-visible>.roll i,button:focus-visibl
       </div>
     </section>
 
-    <section class="sec rv" id="deck">
+    <section class="sec rv" id="deck" data-ghost="02">
       <div class="head"><span class="n" aria-hidden="true">02</span><div><span class="label red">Credit</span><h2>The deck</h2></div></div>
       <div class="deck stg" id="cards"></div>
     </section>
 
-    <section class="sec rv" id="calendar">
+    <section class="sec rv" id="calendar" data-ghost="03">
       <div class="head"><span class="n" aria-hidden="true">03</span><div><span class="label red">Calendar</span><h2>Dates that matter</h2></div></div>
       <div class="track" id="track"></div>
       <ol class="events stg" id="events"></ol>
     </section>
 
-    <section class="sec rv" id="ledger">
+    <section class="sec rv" id="ledger" data-ghost="04">
       <div class="head"><span class="n" aria-hidden="true">04</span><div><span class="label red">Ledger</span><h2>Cash &amp; obligations</h2></div></div>
       <div class="two">
         <div class="panel spot"><h3>Other dues</h3><ul class="list stg" id="others"></ul></div>
@@ -633,7 +679,7 @@ a:hover>.roll i,button:hover>.roll i,a:focus-visible>.roll i,button:focus-visibl
 </div>
 
 <script>
-const BOOT = {"mode": "enc", "iter": 600000, "salt": "/k5JHXn+pxkxQ2VXIwWi3w==", "iv": "kAlPQcV0ZD9e2BJd", "ct": "dgAu2/goF+u+4Qy5P7Z4hUmMae0YGoxy2Vw1EyW+obqI6/jtRXMtyny7X1KldLJ1oDPM2orjq1lQvTbnpUu1xglN8Lf1laGWvo0iy4FFeqQxErRLcJxK7R6GF4uOLVwUrkJ3yAYGmwbo4gqKo9wm5e1GGcWLSvmIo132IxO2B2LFDMQgpbQTjCY8HmqLa37YsZAkQyrBFE92qI0dfqzncwbQ8OiuMcACw/sl8jksKEqt3ACBU0WHHaYoyi1UPD7pxyeHDcHns/OYuTJsPM0RO8/YhepJWYCcUXkf7Sv19M8s375xk+3MAN08fyj1AU8eCOjhAWUxmsaolO+mPIPdob07QzrpGmMVVKysxqyNPVndrrop0lc4pOlnWQBiaYxgGl1FFmEx/3rC01epATkcUB/tyY7Ex+s/FBnVu4J24hEvtZnBsWfnbO1tssYqOhPl83JI/7A3UllvbVGOpq0iF+aOag5lSpOOyrUDei8apbN1dTqQ+DDk9rwlQ7pFkDhLAOzUxE0/hDEWpFCiZ+oI4IAj1Ts0RJSggffBSO2WXT7OADqHXPNpWgJ/ZEl0OJztfLLOH8i2wuor2D9a4VBFnrT1Aqs4RqWJsBG0X7A348jKdqnefIF3+tgI51PUmzY8WNKZ4Qce+wj5wrXCDmSbZDaqxjnzacdsHH6CFoP27/S8jEkbIqrcz9hoJ8qSKZlEEULaW2yPcsqLOOMufZfK9JZx+PJUNGb/zPlxwVTqHOmzDn3U4qWY2Tq6/JtfIY0adt3ieGJ4dsH9fGn3hniyj0p9mLHoYc+vWxkB9/ZTI6vkcMUIPUD1axhict0q+GsXt3EwJGPPUe9NwpSf5IYRhVzRjziRVTjs9bDKMk5B1BSXh/z68gObe7LUsxU5XlLm48mP7neFW6Ek/JDFyO/MHf4ae2IY80r6O2pIvNocngd0p1TirRkmd52pbpBxP2qgf9FDZvDiL8pz3P/yUylvXE6h870ORXOUdcXjD4kX8e50CRbe3ui2gYtzQjjvMiwdjAIfHQXOhNdK/wqU6nxqTQnRUcdo4scgPTDygCmPxi601Ihj7V6UyRQwe0Ah5VXjypNUoRAYO8HeKITgxcYzX7cMJCavpUgmBT/IjkDsJVa5080v0NwNYMmPgKde4/gyHIcNZE+1Asajh8lMFZ/cfgtRqKKS9ZWZEkAgpFtAgIoI7cM8EFn5G5daBvHU96fF47VKH1G1DpaUTWTO5wCnU9+DQePjE8kAkZ83bkojMmy7lT1R+tU3YIFyVaxRb0GSlOE8Cm6OQVwH/Obn4fCZkGIj5XOfiXsMsSAaSLSw/HL+6Hifecdg8y+QZq09UX0g/zz+1GLYi0tGeqozJnQfVBn685B3mdfrOjOi+8JCoidYv+4bjTH8kaY9imcZgCLXGEfqnwjvKhWNVIoCseLxGB+Qp7/BGxwwENF0+AdzBO7c2luSgvi0uGPCre3CO6Nz6pZz6oE+ykqA9cZty8ivk9HWo9RZro8knA2IQTneD9/BOkiWi2O1EytOtz8FuBeCrCVeYv7rX9dvVBTQO/o3oE8saY9HBUiBK0n6/9qZZzZ94yqvt9xaDCAemWBAx86KgtYhb/49XtZiZKqleGYfoRhWCmwKsHTTswWrjFAgsQkekSY76TGJ349sR1Js1YMGbeSuh36O+g/ajbXj+ov4LPccikyD65v+gzPEIV5NjccM/IiyA/8dJN0/liz1EOg9K4Z4dhy10qYv3MeSbHBH9hktXFmMekmbAOXQeLm0Evl5W18VhxA="};
+const BOOT = {"mode": "enc", "iter": 600000, "salt": "/k5JHXn+pxkxQ2VXIwWi3w==", "iv": "dlRpyXRIr7Fvzap0", "ct": "QDP+OAVbNfB8wqKW/TDvrD2hvpeyWCuKOHWT+I9UygleOdPCgrO26dGKxq3z/4DymzuFEQJF91+EO5HUbhWN3AP4tYesuxsNBIkY5MAyTfoTJyE+IwsRA9Bimvo5NOAhmMzIU3k84E3ghajTQwP5iZsNUgitSm5hcQvzX2Xbqk9pMgL8pKm4vbF7NYIb3/FLunvZIXjdnvQPtNkEBtsVNwdlW3c8b3rF39ek5awsD9uBhuujQtSmp5uBan3vtCD+ebf27Q3xrE1FuVlFlA8aCoXTPYBBK3H7sKXwNvZr2/+OoW8hUOJ5YIvz8XA+B3w38Nq51Sixlo99MHoItuk6IpXXyD8cqD/xmjRaFptY8VwL35crZeVcLjv154ALxE93KsVu9x3xRFrmNXLUcneURyR5uwKEUFFGeAG7joffUoul30GG4Pjvkmsgf4ymnqqIEmOGVD0zY3mbDF2Da4Uys7TRdCsgGfExvQLYNRLaCCvK/JSXlp8TUDmogNZ8vY2/XS6JKJjahZwvMvvzxlGeYdDlCbI7fP7KtcQh5G4ODtain7/BpIKPlw+3OA4bKlHFIwLWV/a2/JpsdG/RgEQExZfpt8olvBfSQ311O59JoHvb09MO7veSg6VMTBRjC9QIUw8TXcz8l1pzM88sOOy4MAIfw7nAW+JFcQpSBynzf3pKO9S3zDg1nuoKdDWXOgKBpVu72EqBsKQkqkHHF9ou32dHD20rLpVyPnxaCM2Pr2ttCCFbrW+v5ryEcUlxzlnRKJIl5/Zo9aFLsk7p6MW+bDQTFgdm2fhfp9qmvzBEOm4OBgntozUlMUMMTSVQIhlk4+OTncpY4qTLjv1vcUwiuq/O2TmRw/6SOCZnA4B4mFBkwUYWPSQ4kWoHW6G8/CWboGVFSpqqFaZ9ZlidjxZm3ZecxTUamtwHTNgNfiJFBul7cC5JdE4RiFzWGJY5H6C5UhYR/eRtaMEwVTrbuLP8Pe03vrChB8SZze+gENms/cklrrpd4evm9jN4yx0pTx7GGgu0ZvMWg+GFo6Hq8FeLo6G52/2NHWU7NINzOVnbkla5exrGJMsBKsEMeQoIGVUuXjSMH4pfOZJHXOwuZtirdXfZ/lX5ujJ+8CGm0TzlL0yk7O2015U9ruVrcB3YvHMv78KQqbkqeMD1DFIRnXZRdsEYAAhk284OtBC9jxWXvwPfcF0ElQfVlTb75quoMKz5qOINRWH2Y7F/S3u0ZqLc7Vb0xbt2opN661S36G1o+QPY10CgwbmtHXSwzwxU2zilDOsKjLFqRcAA7DRgsbLS1NdwAVCtv0LOnYQTQIl8fs1eWxmF4Zbrz85BtzAjJiSe0NdpvC2wg2fUV/OKAzwW8Bu/rw1lHZ211vHRcMbw7HBQO4AB9V0Kl1RSyOK4HHA9TpAHNuZnVApI4FC9BExhq2Kp7k0m+jZStPtwuituSLsVpvs8S0Ij9ylVpl0w3mYMBjEGOdLVL0p2Q5RRu16mXY6BgTTcgIf9ziY+4jJDWKZm9uSZ4kFMoDm/hhz8PkS22+352OWnhxJrgEUfnlhftP5oFUTtwJTGMpFzyQu1HqjHgYhRNpTC0u2mpA1wTGKQ9l6CBAQ0n5yOIN6l0yroKYxSzyjCFvPrY64HS+H2xhNL4+WrSAPLcjT+v4G0PZHMoCeWqBa8nFxV8eedxELIIGvnpwTMyyWCjtBNVeHNUPu+4UaFZYtij5Visnk44l4/wKqkJrceTHGYPAirwM4JXPplPqvU2wESNNgyoBIB+xV4rmJDYQI="};
 document.documentElement.classList.add('js');
 (function(){
 'use strict';
@@ -709,6 +755,11 @@ function render(){
   const start=anc, span=lastSal-start;
   const frac=span>0?Math.min(1,Math.max(0,(now-start)/span)):0;
   setTimeout(()=>{$('#time-ring').style.strokeDashoffset=String(703.7*(1-frac))},200);
+
+  // next payment strike card
+  const nxt=cards.filter(c=>+c.owed>0).map(c=>({c,d:rollMonthly(c.due)})).filter(x=>ok(x.d)).sort((a,b)=>a.d-b.d)[0];
+  const hit=$('#hit');
+  if(nxt){hit.hidden=false;$('#hit-name').textContent=nxt.c.bank+' · '+dshort(nxt.d);$('#hit-amt').textContent=rs(nxt.c.owed);$('#hit-cd').dataset.cd=iso(nxt.d);$('#hit-cd').textContent=cd(nxt.d)}else hit.hidden=true;
 
   // composition
   const PAL=['#7A1A1A','#C22A1F','#F0604D','#3D0C10','#DCCAB0','#9D0D1D','#5C5048'];
@@ -824,6 +875,8 @@ function setupOnce(){
       if(!t)return;const r=t.getBoundingClientRect(),x=(last.clientX-r.left)/r.width,y=(last.clientY-r.top)/r.height;
       t.style.setProperty('--mx',(x*100).toFixed(1)+'%');t.style.setProperty('--my',(y*100).toFixed(1)+'%');
       if(t.classList.contains('cc')){t.classList.add('tilt');t.style.setProperty('--rx',((.5-y)*8).toFixed(2)+'deg');t.style.setProperty('--ry',((x-.5)*10).toFixed(2)+'deg')}})},{passive:true});
+    const gl=$('#glare');addEventListener('pointermove',e=>{gl.classList.add('on');gl.style.setProperty('--cx',e.clientX+'px');gl.style.setProperty('--cy',e.clientY+'px')},{passive:true});
+    document.addEventListener('pointerleave',()=>gl.classList.remove('on'));
     addEventListener('pointermove',e=>{const m=e.target.closest&&e.target.closest('.mag');
       if(magEl&&magEl!==m){magEl.style.setProperty('--gx','0px');magEl.style.setProperty('--gy','0px')}
       magEl=m;if(!m)return;const r=m.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2);
@@ -840,7 +893,10 @@ function setupOnce(){
   secs.forEach(([id])=>so.observe(document.getElementById(id)));
   const bar=$('#progress');
   const wm=document.querySelector('.wm');
-  const onScroll=()=>{const h=document.documentElement;bar.style.transform='scaleX('+(h.scrollTop/(h.scrollHeight-h.clientHeight||1))+')';if(wm)wm.style.setProperty('--drift',(-h.scrollTop*.25).toFixed(1)+'px')};
+  const fig=document.querySelector('.hero .figure'), secs2=[...document.querySelectorAll('.sec')];
+  const onScroll=()=>{const h=document.documentElement,y=h.scrollTop;bar.style.transform='scaleX('+(y/(h.scrollHeight-h.clientHeight||1))+')';if(wm)wm.style.setProperty('--drift',(-y*.25).toFixed(1)+'px');
+    if(fig){const k=Math.min(1,y/640);fig.style.setProperty('--lift',(y*.2).toFixed(1)+'px');fig.style.setProperty('--fade',(1-k*.6).toFixed(3))}
+    secs2.forEach(s=>{const r=s.getBoundingClientRect();s.style.setProperty('--gy',((r.top-innerHeight/2)*-.12).toFixed(1)+'px')})};
   addEventListener('scroll',onScroll,{passive:true}); onScroll();
   setupEditor();
 }
